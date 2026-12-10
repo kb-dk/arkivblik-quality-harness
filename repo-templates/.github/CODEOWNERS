@@ -1,0 +1,20 @@
+# Changes to these need a review from the named owners (branch protection: "Require review from Code Owners").
+# Replace the team handles with your own.
+
+# Dependencies - the team decides (theme 3)
+pom.xml                     @[your-org]/[team]
+**/pom.xml                  @[your-org]/[team]
+package.json                @[your-org]/[team]
+**/package.json             @[your-org]/[team]
+package-lock.json           @[your-org]/[team]
+**/package-lock.json        @[your-org]/[team]
+
+# The quality gate itself
+.github/                    @[your-org]/[team-leads]
+.claude/                    @[your-org]/[team-leads]
+CLAUDE.md                   @[your-org]/[team-leads]
+config/checkstyle/          @[your-org]/[team-leads]
+
+# Security-sensitive areas - fill in the real paths
+# **/security/**            @[your-org]/[security-reviewers]
+# frontend/src/api/         @[your-org]/[security-reviewers]

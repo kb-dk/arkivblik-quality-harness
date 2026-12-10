@@ -1,0 +1,41 @@
+# Backend quality gate. Required check in branch protection.
+name: quality-backend
+on:
+  pull_request:
+    paths: ['**/*.java', '**/pom.xml', 'config/**', '**/*.bru']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      # Checkstyle (Javadoc: warn first, then block), JUnit, Maven Enforcer (banned dependencies)
+      - run: mvn -B verify
+      # Known-vulnerable dependencies: block critical and high until governance sets thresholds
+      - run: mvn -B org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7
+      # Mutation testing on changed code only: warn, evidence for test-critic
+      - run: mvn -B org.pitest:pitest-maven:mutationCoverage -DwithHistory -DtimestampedReports=false
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pit-reports, path: '**/target/pit-reports/**', if-no-files-found: ignore }
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+  bruno:
+    runs-on: ubuntu-latest
+    # Needs a test environment with made-up data. Never production data.
+    if: ${{ vars.BRUNO_ENV != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g @usebruno/cli
+      - run: bru run --env "${{ vars.BRUNO_ENV }}"
+        working-directory: bruno

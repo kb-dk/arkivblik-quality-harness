@@ -1,0 +1,21 @@
+{
+  "allowedExtensions": [
+    ".java", ".xml", ".properties", ".yml", ".yaml", ".json", ".md", ".sql",
+    ".vue", ".ts", ".tsx", ".css", ".scss", ".html", ".bru",
+    ".txt", ".sh", ".svg", ".png", ".ico", ".gitignore", ".editorconfig",
+    ".js", ".mjs", ".cjs"
+  ],
+  "dependencyFiles": [
+    "pom.xml", "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml"
+  ],
+  "secretScanIgnore": [],
+  "lint": {
+    "frontend": "auto",
+    "backend": null
+  },
+  "stopChecks": [
+    { "name": "Frontend lint", "command": "cd frontend && npx eslint --max-warnings=0 .", "timeoutSeconds": 120 },
+    { "name": "Frontend type check", "command": "cd frontend && npx vue-tsc --noEmit", "timeoutSeconds": 180 },
+    { "name": "Secret scan", "command": "command -v gitleaks >/dev/null || exit 0; gitleaks protect --staged --no-banner --redact", "timeoutSeconds": 60 }
+  ]
+}

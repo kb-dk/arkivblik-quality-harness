@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "kb-quality": {
+      "source": {
+        "source": "github",
+        "repo": "[your-org]/kb-quality-harness"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "ref": "v5.3.3"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "kb-quality@kb-quality": true,
+    "ponytail@ponytail": true
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.jks)",
+      "Read(./**/dumps/**)",
+      "Read(./**/*.dump)",
+      "Edit(./.env)",
+      "Edit(./.env.*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Edit(./.github/workflows/**)",
+      "Edit(./.github/CODEOWNERS)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/kb-quality.json)"
+    ],
+    "allow": [
+      "Bash(mvn test:*)",
+      "Bash(mvn -q test:*)",
+      "Bash(mvn verify:*)",
+      "Bash(mvn -q verify:*)",
+      "Bash(mvn checkstyle:check:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx vue-tsc:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(bru run:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__query-docs"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "context7"
+  ]
+}

@@ -1,0 +1,28 @@
+# Frontend quality gate. Required check in branch protection.
+name: quality-frontend
+on:
+  pull_request:
+    paths: ['frontend/**']
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: frontend
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      # vue/no-v-html, API-client rule and test-id rule: block
+      - run: npx eslint --max-warnings=0 .
+      - run: npx vue-tsc --noEmit
+      - run: npm test --if-present
+      # Block critical and high until governance sets thresholds
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium && npx playwright test
+      # Mutation testing on changed files: warn, evidence for test-critic
+      - run: npx stryker run --incremental
+        continue-on-error: true

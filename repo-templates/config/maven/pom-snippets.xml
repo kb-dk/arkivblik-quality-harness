@@ -1,0 +1,49 @@
+<!-- Snippets for pom.xml <build><plugins>. Versions: pin to what your build already uses. -->
+
+<!-- Maven Enforcer: banned dependencies (block). List libraries the team has decided against. -->
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-enforcer-plugin</artifactId>
+  <executions>
+    <execution>
+      <id>enforce-banned-dependencies</id>
+      <goals><goal>enforce</goal></goals>
+      <configuration>
+        <rules>
+          <bannedDependencies>
+            <excludes>
+              <!-- <exclude>commons-lang:commons-lang</exclude> use commons-lang3 -->
+              <!-- <exclude>joda-time:joda-time</exclude>  use java.time -->
+            </excludes>
+          </bannedDependencies>
+          <requireUpperBoundDeps/>
+        </rules>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+
+<!-- OWASP Dependency-Check: fail on CVSS >= 7 (critical and high) until governance sets thresholds. -->
+<plugin>
+  <groupId>org.owasp</groupId>
+  <artifactId>dependency-check-maven</artifactId>
+  <configuration>
+    <failBuildOnCVSS>7</failBuildOnCVSS>
+  </configuration>
+</plugin>
+
+<!-- PIT mutation testing: changed code only, warn. Reports are evidence for test-critic. -->
+<plugin>
+  <groupId>org.pitest</groupId>
+  <artifactId>pitest-maven</artifactId>
+  <configuration>
+    <outputFormats><param>XML</param><param>HTML</param></outputFormats>
+    <failWhenNoMutations>false</failWhenNoMutations>
+  </configuration>
+  <dependencies>
+    <dependency>
+      <groupId>org.pitest</groupId>
+      <artifactId>pitest-junit5-plugin</artifactId>
+    </dependency>
+  </dependencies>
+</plugin>

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "kb-quality",
+  "version": "0.1.0",
+  "description": "The team's code quality harness from workshop 1: working agreement, safety hooks, test and review skills, and advisory reviewer agents.",
+  "author": {
+    "name": "[Team name]"
+  }
+}
