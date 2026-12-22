@@ -1,18 +1,21 @@
 {
   "name": "kb-quality",
   "owner": {
-    "name": "[Team name]"
+    "name": "Royal Danish Library"
   },
+  "allowCrossMarketplaceDependenciesOn": [
+    "kb-skills"
+  ],
   "metadata": {
     "description": "The team code quality harness for Claude Code: tooling blocks, agents advise, people decide.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "kb-quality",
       "source": "./plugins/kb-quality",
       "description": "The team's code quality harness from workshop 1: working agreement, safety hooks, test and review skills, and advisory reviewer agents.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

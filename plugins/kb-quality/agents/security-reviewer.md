@@ -47,4 +47,4 @@ Scope: the diff the caller names (default: `git diff origin/main...HEAD` plus un
 - ...
 ```
 
-A ponytail "Ship" verdict never overrides your findings.
+A "Ship" verdict from `kb-coding-skills:kb-review` or `kb-coding-skills:ponytail-review` never overrides your findings.

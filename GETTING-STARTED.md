@@ -6,9 +6,9 @@ There are two paths. The **team lead** sets the harness up once per repo. Each *
 
 ## Team lead: set up once (about an hour)
 
-### 1. Publish the harness
-1. Push this folder to GitHub, e.g. `[your-org]/kb-quality-harness`.
-2. Tag the first version: `git tag v0.1.0 && git push --tags`.
+### 1. Release the harness
+1. The harness lives at `kb-dk/arkivblik-quality-harness` on GitHub.
+2. Tag the version: `git tag v0.2.0 && git push --tags`.
 
 ### 2. Add the templates to a project repo
 Copy everything in `repo-templates/` into the root of the project repo:
@@ -17,7 +17,7 @@ Copy everything in `repo-templates/` into the root of the project repo:
 |---|---|
 | `CLAUDE.md` | Replace `[sanitiser]` and `[shared API client]` with the real names. |
 | `.mcp.json` | Adds Context7 for current library docs. Use as is. |
-| `.claude/settings.json` | Replace `[your-org]`. Leave ponytail pinned to `v5.3.3`. |
+| `.claude/settings.json` | Use as is. |
 | `.claude/kb-quality.json` | Check the `stopChecks` commands and folder names (`frontend/`). |
 | `.github/CODEOWNERS` | Replace the team handles. |
 | `.github/pull_request_template.md` | Use as is. |
@@ -43,13 +43,15 @@ Open the repo in Claude Code and do one small task (see "Every task" below). Che
 
 ## Developer: check your setup once (about 10 minutes)
 
-1. **Node 18 or later** on your machine (`node --version`). Ponytail needs it too.
-2. **Open the repo in Claude Code and trust the folder.** Claude Code offers the `kb-quality` and `ponytail` marketplaces from `.claude/settings.json`; accept both. If you're not offered them, run:
+1. **Node 18 or later** on your machine (`node --version`). The hooks need it.
+2. **Open the repo in Claude Code and trust the folder.** Claude Code offers the `kb-quality` and `kb-skills` marketplaces from `.claude/settings.json`; accept both. If you're not offered them, run:
    ```
-   /plugin marketplace add [your-org]/kb-quality-harness
+   /plugin marketplace add kb-dk/arkivblik-quality-harness
+   /plugin marketplace add https://sbprojects.statsbiblioteket.dk/stash/scm/ark/ai-coding-skills.git
    /plugin install kb-quality@kb-quality
    ```
-3. **Check:** `/plugin` lists `kb-quality` and `ponytail` as enabled, and `/mcp` lists `context7` as connected.
+   Installing `kb-quality` also installs `kb-coding-skills`. If you had the separate `ponytail` plugin, uninstall it: `kb-coding-skills` bundles the same ponytail skills.
+3. **Check:** `/plugin` lists `kb-quality` and `kb-coding-skills` as enabled and no separate `ponytail`, and `/mcp` lists `context7` as connected.
    - Context7 works without a key. For higher rate limits, get a free key at context7.com/dashboard, export it as `CONTEXT7_API_KEY`, and add `"headers": { "Authorization": "Bearer ${CONTEXT7_API_KEY}" }` to the `context7` entry in `.mcp.json` (do it in a PR, not just locally).
    - Never put code, data, internal names or secrets in a Context7 question.
 4. **For kb-reviewer** (optional): export `LM_TOKEN` in your shell from Bitwarden → KB developer collection → mac-studio-ai-api-key. Never paste it into the chat. Without it, the gate skips kb-reviewer and says so.
@@ -83,7 +85,7 @@ Write the tests with the change: `/kb-quality:bruno-api-tests` for API changes, 
 ```
 /kb-quality:quality-gate
 ```
-Fast tools run first, then five reviewers read the diff in parallel. You get one report sorted into **Block**, **Needs human** and **Warn**. During the pilot, agent findings are advisory; tool failures block.
+Fast tools run first. Then `kb-review` (from kb-coding-skills, with its correctness, ponytail and acceptance-criteria checks) and the team's agents (test-critic, security-reviewer, standards-reviewer, and kb-reviewer if `LM_TOKEN` is set) read the diff in parallel. If the change holds Sensitive data and you are on a cloud model, the gate stops before reading the diff. You get one report sorted into **Block**, **Needs human** and **Warn**. During the pilot, agent findings are advisory; tool failures block.
 
 ### 4. Open the PR
 Paste the gate report into the PR template, tick the checklist honestly, and ask for review. One human approval and green checks merge it. You own the code.

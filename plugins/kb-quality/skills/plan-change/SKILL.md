@@ -1,6 +1,6 @@
 ---
 name: plan-change
-description: Plan a non-trivial change before writing code. Use at the start of any task that touches more than one file, changes behaviour, adds an API, or where the requirement is unclear.
+description: Plan a non-trivial change before writing code. Use at the start of any task that touches more than one file, changes behaviour, adds an API, or where the requirement is unclear. It plans a single change before coding; for a feature that spans several tasks, use `kb-coding-skills:feature-pipeline`.
 ---
 
 # Plan the change before you build it
