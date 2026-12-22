@@ -2,19 +2,19 @@
 # Replace the team handles with your own.
 
 # Dependencies - the team decides (theme 3)
-pom.xml                     @[your-org]/[team]
-**/pom.xml                  @[your-org]/[team]
-package.json                @[your-org]/[team]
-**/package.json             @[your-org]/[team]
-package-lock.json           @[your-org]/[team]
-**/package-lock.json        @[your-org]/[team]
+pom.xml                     @kb-dk/[team]
+**/pom.xml                  @kb-dk/[team]
+package.json                @kb-dk/[team]
+**/package.json             @kb-dk/[team]
+package-lock.json           @kb-dk/[team]
+**/package-lock.json        @kb-dk/[team]
 
 # The quality gate itself
-.github/                    @[your-org]/[team-leads]
-.claude/                    @[your-org]/[team-leads]
-CLAUDE.md                   @[your-org]/[team-leads]
-config/checkstyle/          @[your-org]/[team-leads]
+.github/                    @kb-dk/[team-leads]
+.claude/                    @kb-dk/[team-leads]
+CLAUDE.md                   @kb-dk/[team-leads]
+config/checkstyle/          @kb-dk/[team-leads]
 
 # Security-sensitive areas - fill in the real paths
-# **/security/**            @[your-org]/[security-reviewers]
-# frontend/src/api/         @[your-org]/[security-reviewers]
+# **/security/**            @kb-dk/[security-reviewers]
+# frontend/src/api/         @kb-dk/[security-reviewers]

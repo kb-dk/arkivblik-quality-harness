@@ -182,3 +182,13 @@ Review:
 - `repo-templates/.github/workflows/quality-backend.yml`
 - `repo-templates/.github/workflows/quality-frontend.yml`
 - `repo-templates/.mcp.json`
+
+## After the session: 0.2.0
+
+Changed after the export, to fit next to `kb-coding-skills` in the `kb-skills` marketplace:
+
+- `quality-gate` now runs `kb-coding-skills:kb-review` for the code review, including its data gate and acceptance-criteria check, and stops if `kb-coding-skills` is missing. The tools, the team's agents and the Block / Needs human / Warn triage are unchanged.
+- `kb-quality` declares `kb-coding-skills@kb-skills` as a dependency.
+- Ponytail now comes from `kb-coding-skills`. The template no longer enables the separate `ponytail` plugin; uninstall it if you have it. The bundled ponytail has no hooks and no always-on mode.
+- `kb-reviewer` and the `LM_TOKEN` setup are unchanged. The gate does not pass `--local` to kb-review.
+- `plan-change` points multi-task features to `kb-coding-skills:feature-pipeline`.

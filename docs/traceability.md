@@ -8,7 +8,7 @@
 | AI picks library X instead of Y | `guard-dependencies` hook, `/dependency-request`, CODEOWNERS, Maven Enforcer | Ask + block |
 | AI uses outdated or invented library APIs | Context7 (`.mcp.json`), CLAUDE.md, `plan-change`, conventions skills, `standards-reviewer` | Guidance + advise |
 | AI writes a language we can't read (the Rust dilemma) | `guard-new-language` hook, decision 2 | Ask |
-| Slob: a new method chain instead of one null check | `java-conventions`, `standards-reviewer` (parallel chains), `ponytail-review` | Advise |
+| Slob: a new method chain instead of one null check | `java-conventions`, `standards-reviewer` (parallel chains), `kb-review` (`kb-coding-skills:ponytail-review`) | Advise |
 | Old code with unclear conventions | `convention-miner` skill + agent | Draft for team |
 | Testing at unit, integration (Bruno) and e2e (Playwright) level | `bruno-api-tests`, `playwright-tests`, CI jobs | Block (tool) |
 | Tests that pass on wrong code / accept bad input | `test-critic`, PIT / Stryker as evidence | Advise |

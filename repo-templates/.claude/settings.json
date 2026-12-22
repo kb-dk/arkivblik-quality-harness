@@ -4,20 +4,19 @@
     "kb-quality": {
       "source": {
         "source": "github",
-        "repo": "[your-org]/kb-quality-harness"
+        "repo": "kb-dk/arkivblik-quality-harness"
       }
     },
-    "ponytail": {
+    "kb-skills": {
       "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail",
-        "ref": "v5.3.3"
+        "source": "git",
+        "url": "https://sbprojects.statsbiblioteket.dk/stash/scm/ark/ai-coding-skills.git"
       }
     }
   },
   "enabledPlugins": {
     "kb-quality@kb-quality": true,
-    "ponytail@ponytail": true
+    "kb-coding-skills@kb-skills": true
   },
   "permissions": {
     "deny": [
